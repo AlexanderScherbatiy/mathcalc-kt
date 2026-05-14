@@ -5,6 +5,7 @@ interface ComplexExpression
 interface Complex : ComplexExpression
 
 data class CartesianComplex(val real: Double, val image: Double = 0.0) : Complex
+data class PolarComplex(val radius: Double, val angle: Double) : Complex
 
 val ComplexZero = CartesianComplex(0.0, 0.0)
 val ComplexOne = CartesianComplex(1.0, 0.0)
@@ -20,6 +21,9 @@ data class ComplexMul(val c1: ComplexExpression, val c2: ComplexExpression) : Co
 
 fun Int.toComplex(): Complex = CartesianComplex(this.toDouble(), 0.0)
 fun Double.toComplex(): Complex = CartesianComplex(this, 0.0)
+
+fun cartesian(real: Double, image: Double) : Complex = CartesianComplex(real, image)
+fun polar(radius: Double, angle: Double) : Complex = PolarComplex(radius, angle)
 
 operator fun ComplexExpression.unaryMinus(): ComplexExpression = ComplexUnaryMinus(this)
 operator fun ComplexExpression.plus(other: ComplexExpression): ComplexExpression = ComplexSum(this, other)

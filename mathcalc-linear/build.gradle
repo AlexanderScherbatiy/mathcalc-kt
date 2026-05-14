@@ -6,8 +6,11 @@
 
 plugins {
     id 'buildlogic.kotlin-library-conventions'
+    id 'java-test-fixtures'
+
 }
 
 dependencies {
     api project(':mathcalc-core')
+    testImplementation(testFixtures(project(":mathcalc-linear-calculator")))
 }

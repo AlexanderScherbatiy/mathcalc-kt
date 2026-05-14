@@ -17,4 +17,4 @@ plugins {
 }
 
 rootProject.name = 'mathcalc'
-include('mathcalc-core', 'mathcalc-linear', 'mathcalc-samples')
+include('mathcalc-core', 'mathcalc-linear', 'mathcalc-linear-calculator', 'mathcalc-samples')

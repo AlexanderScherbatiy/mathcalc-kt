@@ -4,7 +4,7 @@ import assertComplexVectorEquals
 import mathcalc.complex.ComplexCalculator
 import mathcalc.complex.cartesian
 import mathcalc.linear.ComplexExpressionVector
-import mathcalc.linear.calculator.LinearComplexCalculator
+import mathcalc.linear.complex.LinearComplexCalculator
 import mathcalc.linear.sum
 import org.junit.jupiter.api.Test
 

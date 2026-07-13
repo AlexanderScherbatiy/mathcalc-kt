@@ -3,6 +3,8 @@ package mathcalc.linear.utils
 import mathcalc.complex.CartesianComplex
 import mathcalc.complex.Complex
 import mathcalc.complex.PolarComplex
+import mathcalc.spinor.Spinor
+import mathcalc.spinor.SpinorArray
 import org.junit.jupiter.api.Assertions
 
 private val DELTA = 0.001
@@ -24,4 +26,14 @@ fun toCartesian(complex: Complex): CartesianComplex = when (complex) {
         polarToImage(complex.radius, complex.angle)
     )
     else -> throw Error("Unknown complex: $complex")
+}
+
+fun assertSpinorElement(expected: Double, index: Int, actual: Spinor) {
+    val spinor = spinorToArray(actual)
+    Assertions.assertEquals(expected, spinor[index])
+}
+
+private fun spinorToArray(spinor: Spinor): Array<Double> = when (spinor) {
+    is SpinorArray -> spinor.values
+    else -> throw Error("Unknown spinor: $spinor")
 }

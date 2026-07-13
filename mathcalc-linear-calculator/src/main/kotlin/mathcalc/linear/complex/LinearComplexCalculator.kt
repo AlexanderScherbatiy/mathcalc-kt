@@ -1,4 +1,4 @@
-package mathcalc.linear.calculator
+package mathcalc.linear.complex
 
 import mathcalc.complex.CartesianComplex
 import mathcalc.complex.Complex

@@ -1,15 +1,10 @@
-package mathcalc.linear
-
-import mathcalc.complex.CartesianComplex
-import org.junit.jupiter.api.Test
+package mathcalc.linear.complex
 
 import mathcalc.complex.ComplexCalculator
-import mathcalc.complex.PolarComplex
 import mathcalc.complex.cartesian
 import mathcalc.complex.polar
-import mathcalc.linear.calculator.LinearComplexCalculator
 import mathcalc.linear.utils.assertComplexEquals
-import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Test
 
 class LinearComplexCalculatorTest {
 

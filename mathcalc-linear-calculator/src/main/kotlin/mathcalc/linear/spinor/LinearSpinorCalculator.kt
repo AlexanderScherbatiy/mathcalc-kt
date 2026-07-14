@@ -8,9 +8,9 @@ import mathcalc.spinor.SpinorMul
 import mathcalc.spinor.SpinorScalar
 import mathcalc.spinor.SpinorVector
 
-class LinearSpinorCalculator(val dimension: Int) : SpinorCalculator {
+class LinearSpinorCalculator : SpinorCalculator {
     override fun calculate(expression: SpinorExpression): Spinor {
-        val result = calc(expression, this.dimension)
+        val result = calc(expression)
         return SpinorArray(result.values)
     }
 }
@@ -25,15 +25,15 @@ private data class SpinorResult(val values: Array<Double>) {
     }
 }
 
-private fun calc(expr: SpinorExpression, dimension: Int): SpinorResult = when (expr) {
+private fun calc(expr: SpinorExpression): SpinorResult = when (expr) {
     is Spinor -> calcSpinor(expr)
-    is SpinorMul -> calcSpinorMul(expr, dimension)
+    is SpinorMul -> calcSpinorMul(expr)
     else -> throw Error("Unknown spinor expression: ${expr}")
 }
 
-private fun calcSpinorMul(mul: SpinorMul, dimension: Int): SpinorResult {
-    val s1 = calc(mul.spinor1, dimension).values
-    val s2 = calc(mul.spinor2, dimension).values
+private fun calcSpinorMul(mul: SpinorMul): SpinorResult {
+    val s1 = calc(mul.spinor1).values
+    val s2 = calc(mul.spinor2).values
     val size = Math.max(s1.size, s2.size)
 
     val s = Array(size) { 0.0 }
@@ -41,7 +41,7 @@ private fun calcSpinorMul(mul: SpinorMul, dimension: Int): SpinorResult {
         if (s1[i] == 0.0) continue
         for (j in 0 until s2.size) {
             if (s2[j] == 0.0) continue
-            val (isPositive, index) = mulBaseSpinors(i, j, dimension)
+            val (isPositive, index) = mulBaseSpinors(i, j)
             s[index] = s1[i] * s2[j]
             if (!isPositive) {
                 s[index] = -s[index]
@@ -51,14 +51,14 @@ private fun calcSpinorMul(mul: SpinorMul, dimension: Int): SpinorResult {
     return SpinorResult(s)
 }
 
-private fun mulBaseSpinors(i: Int, j: Int, dimension: Int): Pair<Boolean, Int> {
-    var isPositive = mulBaseSpinorsSign(i, j, dimension)
+private fun mulBaseSpinors(i: Int, j: Int): Pair<Boolean, Int> {
+    var isPositive = mulBaseSpinorsSign(i, j)
     return Pair(isPositive, i xor j)
 }
 
-private fun mulBaseSpinorsSign(i: Int, j: Int, dimension: Int): Boolean {
-    val arr1 = baseSpinorToArray(i, dimension)
-    val arr2 = baseSpinorToArray(j, dimension)
+private fun mulBaseSpinorsSign(i: Int, j: Int): Boolean {
+    val arr1 = baseSpinorToArray(i)
+    val arr2 = baseSpinorToArray(j)
     if (arr1.isEmpty() || arr2.isEmpty()) return true
 
     var isPositive = true
@@ -74,14 +74,19 @@ private fun mulBaseSpinorsSign(i: Int, j: Int, dimension: Int): Boolean {
     return isPositive
 }
 
-private fun baseSpinorToArray(base: Int, dimension: Int): List<Int> {
+private fun baseSpinorToArray(base: Int): List<Int> {
     val array = mutableListOf<Int>()
-    var mask = 1
-    for (i in 0 until dimension) {
-        if ((base and mask) != 0) {
+    var baseMask = 1
+    var checkedMask = -1 // 0xFFFFFFFF
+    var i = 0
+    while (true) {
+        if ((base and checkedMask) == 0) break
+        if ((base and baseMask) != 0) {
             array.add(i)
         }
-        mask = mask shl 1
+        checkedMask = checkedMask shl 1
+        baseMask = baseMask shl 1
+        i++
     }
     return array
 }

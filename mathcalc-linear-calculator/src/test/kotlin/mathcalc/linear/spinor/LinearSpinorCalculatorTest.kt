@@ -6,12 +6,12 @@ import mathcalc.spinor.SpinorVector
 import mathcalc.spinor.times
 import org.junit.jupiter.api.Test
 
+private const val DIMENSION = 3
+
 class LinearSpinorCalculatorTest {
 
-    private val DIMENSION = 3
-
     fun getCalculator(): SpinorCalculator {
-        return LinearSpinorCalculator(DIMENSION)
+        return LinearSpinorCalculator()
     }
 
     @Test

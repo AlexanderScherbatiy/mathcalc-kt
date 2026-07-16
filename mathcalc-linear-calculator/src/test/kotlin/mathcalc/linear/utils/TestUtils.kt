@@ -5,7 +5,6 @@ import mathcalc.complex.Complex
 import mathcalc.complex.PolarComplex
 import mathcalc.spinor.Spinor
 import mathcalc.spinor.SpinorArray
-import mathcalc.vector.ArrayDouble
 import mathcalc.vector.Vector
 import mathcalc.vector.VectorArray
 import org.junit.jupiter.api.Assertions
@@ -15,12 +14,12 @@ private val DELTA = 0.001
 fun polarToReal(radius: Double, angle: Double): Double = radius * Math.cos(angle)
 fun polarToImage(radius: Double, angle: Double): Double = radius * Math.sin(angle)
 
-fun vectorToArray(vector: Vector): ArrayDouble = when (vector) {
+fun vectorToArray(vector: Vector): DoubleArray = when (vector) {
     is VectorArray -> vector.values
     else -> throw Error("Unknown vector: ${vector}")
 }
 
-fun assertVectorEquals(expected: ArrayDouble, vector: Vector) {
+fun assertVectorEquals(expected: DoubleArray, vector: Vector) {
     Assertions.assertArrayEquals(expected, vectorToArray(vector))
 }
 

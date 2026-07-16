@@ -10,22 +10,22 @@ class LinearVectorMathTest {
     @Test
     fun testVectorSum() {
         asserArrayDoubleEquals(
-            arrayOf(), arrayOf<Double>() add arrayOf<Double>()
+            doubleArrayOf(), doubleArrayOf() add doubleArrayOf()
         )
         asserArrayDoubleEquals(
-            arrayOf(1.0), arrayOf<Double>() add arrayOf<Double>(1.0)
+            doubleArrayOf(1.0), doubleArrayOf() add doubleArrayOf(1.0)
         )
         asserArrayDoubleEquals(
-            arrayOf(-1.0), arrayOf(-1.0) add arrayOf()
+            doubleArrayOf(-1.0), doubleArrayOf(-1.0) add doubleArrayOf()
         )
         asserArrayDoubleEquals(
-            arrayOf(4.0, 6.0), arrayOf(1.0, 2.0) add arrayOf(3.0, 4.0)
+            doubleArrayOf(4.0, 6.0), doubleArrayOf(1.0, 2.0) add doubleArrayOf(3.0, 4.0)
         )
         asserArrayDoubleEquals(
-            arrayOf(3.0, 7.0, 5.0), arrayOf(1.0, 3.0) add arrayOf(2.0, 4.0, 5.0)
+            doubleArrayOf(3.0, 7.0, 5.0), doubleArrayOf(1.0, 3.0) add doubleArrayOf(2.0, 4.0, 5.0)
         )
         asserArrayDoubleEquals(
-            arrayOf(3.0, 7.0, 6.0), arrayOf(2.0, 4.0, 6.0) add arrayOf(1.0, 3.0)
+            doubleArrayOf(3.0, 7.0, 6.0), doubleArrayOf(2.0, 4.0, 6.0) add doubleArrayOf(1.0, 3.0)
         )
     }
 }

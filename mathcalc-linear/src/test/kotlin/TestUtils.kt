@@ -2,7 +2,6 @@ import mathcalc.complex.CartesianComplex
 import mathcalc.complex.Complex
 import mathcalc.complex.PolarComplex
 import mathcalc.linear.ComplexVector
-import mathcalc.vector.ArrayDouble
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 
@@ -11,7 +10,7 @@ private val DELTA = 0.001
 fun polarToReal(radius: Double, angle: Double): Double = radius * Math.cos(angle)
 fun polarToImage(radius: Double, angle: Double): Double = radius * Math.sin(angle)
 
-fun asserArrayDoubleEquals(expected: ArrayDouble, actual: ArrayDouble) {
+fun asserArrayDoubleEquals(expected: DoubleArray, actual: DoubleArray) {
     assertArrayEquals(expected, actual)
 }
 

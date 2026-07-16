@@ -10,7 +10,7 @@ class LinearVectorCalculator : VectorCalculator {
     }
 }
 
-private data class VectorResult(val values: ArrayDouble) {
+private data class VectorResult(val values: DoubleArray) {
     override fun equals(other: Any?): Boolean {
         return super.equals(other)
     }

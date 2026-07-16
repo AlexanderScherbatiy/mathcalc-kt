@@ -1,12 +1,10 @@
 package mathcalc.vector
 
-typealias ArrayDouble = Array<Double>
-
 interface VectorExpression
 
 interface Vector : VectorExpression
 
-data class VectorArray(val values: ArrayDouble) : Vector {
+data class VectorArray(val values: DoubleArray) : Vector {
     override fun equals(other: Any?): Boolean {
         return super.equals(other)
     }

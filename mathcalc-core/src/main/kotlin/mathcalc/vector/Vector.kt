@@ -18,5 +18,5 @@ data class VectorArray(val values: ArrayDouble) : Vector {
 
 data class VectorSum(val vector1: VectorExpression, val vector2: VectorExpression) : VectorExpression
 
-fun VectorExpression.plus(other: VectorExpression): VectorExpression =
+operator fun VectorExpression.plus(other: VectorExpression): VectorExpression =
     VectorSum(this, other)

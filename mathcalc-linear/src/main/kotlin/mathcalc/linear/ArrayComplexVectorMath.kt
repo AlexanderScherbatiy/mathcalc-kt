@@ -10,7 +10,7 @@ import mathcalc.complex.times
 typealias ComplexExpressionVector = Array<ComplexExpression>
 typealias ComplexVector = Array<Complex>
 
-fun ComplexExpressionVector.sum(other: ComplexExpressionVector, calc: ComplexCalculator): ComplexVector {
+fun ComplexExpressionVector.add(other: ComplexExpressionVector, calc: ComplexCalculator): ComplexVector {
     return Array(this.size) { i -> calc.calculate(this[i].plus(other[i])) }
 }
 fun ComplexExpressionVector.tensor(other:ComplexExpressionVector, calc: ComplexCalculator): ComplexVector {

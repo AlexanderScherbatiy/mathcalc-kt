@@ -5,7 +5,7 @@ import mathcalc.complex.ComplexCalculator
 import mathcalc.complex.cartesian
 import mathcalc.linear.ComplexExpressionVector
 import mathcalc.linear.complex.LinearComplexCalculator
-import mathcalc.linear.sum
+import mathcalc.linear.add
 import org.junit.jupiter.api.Test
 
 class ArrayComplexVectorMathTest {
@@ -23,7 +23,7 @@ class ArrayComplexVectorMathTest {
 
         assertComplexVectorEquals(
             arrayOf(cartesian(6.0, 8.0), cartesian(10.0, 12.0)),
-            v1.sum(v2, calc)
+            v1.add(v2, calc)
         )
     }
 }

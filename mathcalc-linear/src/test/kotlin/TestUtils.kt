@@ -4,6 +4,7 @@ import mathcalc.complex.PolarComplex
 import mathcalc.linear.ComplexVector
 import mathcalc.vector.ArrayDouble
 import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 
 private val DELTA = 0.001
 
@@ -11,11 +12,7 @@ fun polarToReal(radius: Double, angle: Double): Double = radius * Math.cos(angle
 fun polarToImage(radius: Double, angle: Double): Double = radius * Math.sin(angle)
 
 fun asserArrayDoubleEquals(expected: ArrayDouble, actual: ArrayDouble) {
-    if (expected.size != actual.size)
-        throw Exception("Expected vector size ${expected.size} != ${actual.size}")
-    for (i in 0 until expected.size) {
-        Assertions.assertEquals(expected[i], actual[i], DELTA)
-    }
+    assertArrayEquals(expected, actual)
 }
 
 fun assertComplexVectorEquals(expected: ComplexVector, actual: ComplexVector) {
@@ -39,6 +36,5 @@ fun toCartesian(complex: Complex): CartesianComplex = when (complex) {
         polarToReal(complex.radius, complex.angle),
         polarToImage(complex.radius, complex.angle)
     )
-
     else -> throw Error("Unknown complex: $complex")
 }
